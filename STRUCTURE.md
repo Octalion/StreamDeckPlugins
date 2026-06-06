@@ -4,33 +4,49 @@
 SteamPlugin/
 │
 ├── 📄 manifest.json                 # Configuration du plugin Stream Deck
-├── 📄 code.html                     # Interface principale du plugin
-├── 📄 propertyinspector.html        # Interface de configuration
-├── 📄 server.js                     # Serveur proxy CORS (Node.js)
-├── 📄 package.json                  # Dépendances npm
+├── 📄 code.html                     # Interface principale (référence dist/)
+├── 📄 propertyinspector.html        # Interface de configuration (référence dist/)
+├── 📄 tsconfig.json                 # Configuration TypeScript
+├── 📄 package.json                  # Dépendances et scripts npm
+│
+├── 📁 src/                          # SOURCE - Fichiers TypeScript
+│   ├── types/
+│   │   └── index.ts                # Définitions de types
+│   ├── utils/
+│   │   ├── streamDeckAPI.ts        # Classe API Stream Deck
+│   │   └── steamAPI.ts             # Classe API Steam
+│   ├── action.ts                   # Plugin principal
+│   ├── propertyInspector.ts        # Configuration
+│   └── server.ts                   # Serveur proxy Express
+│
+├── 📁 dist/                         # COMPILÉ - Fichiers JavaScript (généré)
+│   ├── action.js
+│   ├── propertyInspector.js
+│   ├── server.js
+│   ├── types/
+│   ├── utils/
+│   └── ...map et .d.ts
 │
 ├── 📁 css/
 │   ├── sdpi.css                    # Styles standard Stream Deck
 │   ├── action.css                  # Styles de la grille 4x3
-│   └── property-inspector.css      # Styles de la configuration
-│
-├── 📁 js/
-│   ├── common.js                   # Utilitaires et API Stream Deck
-│   ├── action.js                   # Logique principale (sans proxy)
-│   ├── action-with-proxy.js        # Logique principale (avec proxy)
-│   └── property-inspector.js       # Logique de configuration
+│   └── property-inspector.css      # Styles de configuration
 │
 ├── 📁 imgs/
 │   └── action_icon.svg             # Icône du plugin
 │
 ├── 📄 README.md                     # Documentation principale
-├── 📄 QUICK_START.md               # Guide de démarrage rapide
+├── 📄 START_HERE.md                 # Index complet (à lire en premier!)
+├── 📄 TYPESCRIPT_QUICK_START.md     # Installation rapide TypeScript
+├── 📄 TYPESCRIPT_GUIDE.md           # Guide TypeScript complet
+├── 📄 CODE_STRUCTURE.md             # Architecture détaillée
+├── 📄 MIGRATION_TYPESCRIPT.md       # Changements TypeScript
 ├── 📄 PROXY_CONFIG.md              # Configuration du proxy
 ├── 📄 ADVANCED_CONFIG.md           # Customisation avancée
 ├── 📄 CHANGELOG.md                 # Historique des versions
 ├── 📄 LICENSE                      # Licence MIT
 ├── 📄 .gitignore                   # Fichiers ignorés par Git
-└── 📄 .env.example                 # Configuration d'environnement
+└── 📄 .env.example                 # Variables d'environnement
 ```
 
 ## Fichiers clés
@@ -109,19 +125,32 @@ SteamPlugin/
 - `css/action.css` - Couleurs, layout, animations
 - `imgs/action_icon.svg` - Icône du plugin
 
-### Comportement
-- `js/action.js` - Logique principale
-- Constants en haut du fichier:
+### Comportement (TypeScript)
+- `src/action.ts` - Logique principale du plugin
+- `src/utils/steamAPI.ts` - Logique API Steam
+- Constants en haut des fichiers:
   - `MAX_GAMES` - Nombre de jeux (12 pour 4x3)
   - `REFRESH_INTERVAL` - Actualisation (5000ms)
 
 ### Configuration
-- `propertyinspector.html` - Champs de configuration
-- `js/property-inspector.js` - Validation et sauvegarde
+- `src/propertyInspector.ts` - Logique de configuration
+- `propertyinspector.html` - Interface de configuration
 
 ### Serveur proxy
-- `server.js` - Routes et middlewares
+- `src/server.ts` - Routes et middlewares TypeScript
 - `package.json` - Dépendances npm
+
+### Types
+- `src/types/index.ts` - Définitions de types personnalisées
+
+## Compilation et déploiement
+
+```bash
+# Après modification des fichiers src/
+npm run build  # Compile TypeScript → JavaScript
+
+# Les fichiers dist/ sont générés et prêts
+```
 
 ## Installation du développement
 
