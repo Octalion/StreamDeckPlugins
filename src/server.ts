@@ -1,8 +1,8 @@
-// server.js - CORS Proxy for Steam API
+// src/server.ts - CORS Proxy for Steam API
 
-const express = require('express');
-const axios = require('axios');
-const cors = require('cors');
+import express, { Request, Response } from 'express';
+import axios, { AxiosError } from 'axios';
+import cors from 'cors';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,16 +14,16 @@ app.use(cors());
 app.use(express.json());
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (_req: Request, res: Response): void => {
     res.json({ status: 'OK' });
 });
 
 // Proxy endpoint for Steam API
-app.get('/api/steam/*', async (req, res) => {
+app.get('/api/steam/*', async (req: Request, res: Response): Promise<void> => {
     try {
-        const path = req.params[0];
+        const path = (req.params as any)[0];
         const queryString = Object.keys(req.query)
-            .map(key => `${key}=${encodeURIComponent(req.query[key])}`)
+            .map(key => `${key}=${encodeURIComponent(String(req.query[key]))}`)
             .join('&');
         
         const steamUrl = `https://api.steampowered.com/${path}?${queryString}`;
@@ -39,18 +39,19 @@ app.get('/api/steam/*', async (req, res) => {
         
         res.json(response.data);
     } catch (error) {
-        console.error('Proxy error:', error.message);
-        res.status(error.response?.status || 500).json({
-            error: error.message,
-            details: error.response?.data || null
+        const axiosError = error as AxiosError;
+        console.error('Proxy error:', axiosError.message);
+        res.status(axiosError.response?.status || 500).json({
+            error: axiosError.message,
+            details: axiosError.response?.data || null
         });
     }
 });
 
 // Proxy endpoint for Steam CDN (images)
-app.get('/cdn/steam/*', async (req, res) => {
+app.get('/cdn/steam/*', async (req: Request, res: Response): Promise<void> => {
     try {
-        const path = req.params[0];
+        const path = (req.params as any)[0];
         const cdnUrl = `https://steamcdn-a.akamaihd.net/steam/apps/${path}`;
         
         console.log(`Proxying CDN request to: ${cdnUrl}`);
@@ -69,23 +70,24 @@ app.get('/cdn/steam/*', async (req, res) => {
         res.set('Cache-Control', 'public, max-age=86400'); // Cache for 24 hours
         res.send(response.data);
     } catch (error) {
-        console.error('CDN proxy error:', error.message);
-        res.status(error.response?.status || 500).json({
-            error: error.message
+        const axiosError = error as AxiosError;
+        console.error('CDN proxy error:', axiosError.message);
+        res.status(axiosError.response?.status || 500).json({
+            error: axiosError.message
         });
     }
 });
 
 // 404 handler
-app.use((req, res) => {
+app.use((_req: Request, res: Response): void => {
     res.status(404).json({
         error: 'Endpoint not found',
-        path: req.path
+        path: _req.path
     });
 });
 
 // Error handler
-app.use((err, req, res, next) => {
+app.use((err: Error, _req: Request, res: Response, _next: Function): void => {
     console.error('Server error:', err);
     res.status(500).json({
         error: 'Internal server error',
@@ -94,7 +96,7 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`Steam API Proxy server running on http://localhost:${PORT}`);
     console.log(`Health check: http://localhost:${PORT}/health`);
     console.log(`Steam API: http://localhost:${PORT}/api/steam/IPlayerService/GetOwnedGames/v1/`);
@@ -104,10 +106,18 @@ app.listen(PORT, () => {
 // Graceful shutdown
 process.on('SIGTERM', () => {
     console.log('SIGTERM signal received: closing HTTP server');
-    process.exit(0);
+    server.close(() => {
+        console.log('HTTP server closed');
+        process.exit(0);
+    });
 });
 
 process.on('SIGINT', () => {
     console.log('SIGINT signal received: closing HTTP server');
-    process.exit(0);
+    server.close(() => {
+        console.log('HTTP server closed');
+        process.exit(0);
+    });
 });
+
+export default app;

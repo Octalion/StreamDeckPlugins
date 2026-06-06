@@ -67,31 +67,41 @@ Si vous avez des problèmes CORS:
 # 2. Installer les dépendances
 npm install
 
-# 3. Démarrer le serveur
-npm start
+# 3. Compiler TypeScript
+npm run build
 
-# 4. Modifier action.js
-# Changez: USE_PROXY = true
+# 4. Démarrer le serveur proxy
+npm start
 
 # 5. Redémarrer Stream Deck
 ```
+
+Pour utiliser le proxy, modifier `src/utils/steamAPI.ts` et changer:
+```typescript
+const useProxy: boolean = false;  // → true
+```
+
+Puis recompiler: `npm run build`
 
 ---
 
 ## Commandes utiles
 
 ```bash
-# Démarrer le plugin en dev
+# Compiler TypeScript
+npm run build
+
+# Compiler avec surveillance (auto-recompile)
+npm run build:watch
+
+# Lancer le serveur (production)
 npm start
 
-# Avec auto-reload
+# Mode développement (relance auto)
 npm run dev
 
-# Voir les erreurs
-npm run debug
-
-# Tester la connexion API
-npm run test:api
+# Vérifier les erreurs TypeScript
+npm run type-check
 ```
 
 ---
@@ -121,19 +131,22 @@ npm run test:api
 ## Prochaines étapes
 
 📚 **Pour plus de détails:**
+- Lire [START_HERE.md](START_HERE.md) pour l'index complet
+- Lire [TYPESCRIPT_QUICK_START.md](TYPESCRIPT_QUICK_START.md) pour TypeScript
 - Lire [README.md](README.md) pour la documentation complète
 - Lire [PROXY_CONFIG.md](PROXY_CONFIG.md) pour le proxy
 - Lire [ADVANCED_CONFIG.md](ADVANCED_CONFIG.md) pour la personnalisation
 
 🎨 **Personnaliser:**
+- Modifier `src/action.ts` pour la logique du plugin
 - Modifier `css/action.css` pour les styles
-- Modifier `js/action.js` pour la logique
-- Ajouter des filtres ou animations
+- Ajouter des features en TypeScript
 
 🚀 **Déployer:**
+- Compiler avec `npm run build`
+- Copier `dist/` + `css/` + `imgs/` dans Stream Deck
 - Partager le plugin avec d'autres
 - Contribuer au projet
-- Créer des variantes
 
 ---
 

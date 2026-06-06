@@ -11,3 +11,29 @@ build/
 .idea/
 .sass-cache/
 .cache/
+
+# TypeScript
+*.js
+*.js.map
+*.d.ts
+!tsconfig.json
+.tsbuildinfo
+
+# Build artifacts
+/dist
+/build
+/out
+
+# IDE
+.vscode/settings.json
+.vscode/launch.json
+.idea/
+
+# Testing
+coverage/
+.nyc_output/
+
+# Runtime
+.DS_Store
+Thumbs.db
+
