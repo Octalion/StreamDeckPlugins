@@ -1,0 +1,118 @@
+/* Property Inspector CSS */
+
+.sdpi-wrapper {
+    background-color: #1a1a1a;
+    padding: 20px;
+    color: #e0e0e0;
+}
+
+.sdpi-item {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sdpi-item-label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.sdpi-item-value {
+    padding: 8px 10px;
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    color: #e0e0e0;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: Arial, sans-serif;
+}
+
+.sdpi-item-value:focus {
+    outline: none;
+    border-color: #0078d4;
+    background-color: #252525;
+}
+
+.hint {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+    margin-bottom: 0;
+}
+
+.button {
+    padding: 8px 16px;
+    background-color: #0078d4;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #1084d7;
+}
+
+.button:active {
+    background-color: #106ebe;
+}
+
+.status-message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: none;
+}
+
+.status-message.success {
+    background-color: rgba(81, 207, 102, 0.2);
+    border: 1px solid #51cf66;
+    color: #51cf66;
+    display: block;
+}
+
+.status-message.error {
+    background-color: rgba(255, 107, 107, 0.2);
+    border: 1px solid #ff6b6b;
+    color: #ff6b6b;
+    display: block;
+}
+
+.info-section {
+    background-color: #2a2a2a;
+    border: 1px solid #444;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+.info-section h3 {
+    margin: 0 0 10px 0;
+    color: #b0b0b0;
+}
+
+.info-section ol {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.info-section li {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.info-section a {
+    color: #0078d4;
+    text-decoration: none;
+}
+
+.info-section a:hover {
+    text-decoration: underline;
+}

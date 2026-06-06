@@ -1,0 +1,36 @@
+{
+  "Version": "1.0.0",
+  "Name": "Steam Game Cover Mosaic",
+  "Category": "Gaming",
+  "Description": "Displays a 4x3 mosaic of Steam game covers for launched games",
+  "Author": "Your Name",
+  "Icon": "imgs/action_icon.svg",
+  "URL": "https://github.com",
+  "CodePath": "code.html",
+  "PropertyInspectorPath": "propertyinspector.html",
+  "Actions": [
+    {
+      "UUID": "com.steamdeck.mosaic.action",
+      "Name": "Steam Game Mosaic",
+      "Icon": "imgs/action_icon.svg",
+      "States": [
+        {
+          "Image": "imgs/action_icon.svg",
+          "TitleAlignment": 2,
+          "FontSize": 9
+        }
+      ],
+      "SupportedInMultiActions": false
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "5.0"
+  }
+}

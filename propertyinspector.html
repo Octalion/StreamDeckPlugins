@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="css/sdpi.css">
+    <link rel="stylesheet" href="css/property-inspector.css">
+    <script src="js/common.js"></script>
+    <script src="js/property-inspector.js"></script>
+</head>
+<body>
+    <div class="sdpi-wrapper">
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Steam API Key</div>
+            <input class="sdpi-item-value" id="steamApiKey" type="password" placeholder="Enter your Steam Web API key">
+            <p class="hint">Get your API key from https://steamcommunity.com/dev/apikey</p>
+        </div>
+
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Steam User ID</div>
+            <input class="sdpi-item-value" id="steamUserId" type="text" placeholder="Enter your Steam User ID">
+            <p class="hint">Find your User ID at https://steamid.io/</p>
+        </div>
+
+        <div class="sdpi-item">
+            <div class="sdpi-item-label">Refresh Interval (seconds)</div>
+            <input class="sdpi-item-value" id="refreshInterval" type="number" value="5" min="1" max="300">
+        </div>
+
+        <div class="sdpi-item">
+            <button id="testConnection" class="button">Test Connection</button>
+        </div>
+
+        <div id="status-message" class="status-message"></div>
+
+        <div class="info-section">
+            <h3>How to Configure:</h3>
+            <ol>
+                <li>Go to <a href="https://steamcommunity.com/dev/apikey" target="_blank">Steam Web API</a> and register for an API key</li>
+                <li>Find your Steam User ID at <a href="https://steamid.io/" target="_blank">SteamID.io</a></li>
+                <li>Enter both values above and click "Test Connection"</li>
+                <li>The mosaic will display your 12 most-played games</li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

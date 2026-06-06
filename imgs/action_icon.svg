@@ -1,0 +1,26 @@
+<svg width="256" height="256" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="256" height="256" fill="#1a1a1a"/>
+  
+  <!-- Grid 4x3 -->
+  <!-- Row 1 -->
+  <rect x="16" y="16" width="48" height="60" fill="#2a5f8f" stroke="#0078d4" stroke-width="1"/>
+  <rect x="72" y="16" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  <rect x="128" y="16" width="48" height="60" fill="#2d6fa8" stroke="#0078d4" stroke-width="1"/>
+  <rect x="184" y="16" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  
+  <!-- Row 2 -->
+  <rect x="16" y="84" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  <rect x="72" y="84" width="48" height="60" fill="#2a5f8f" stroke="#0078d4" stroke-width="1"/>
+  <rect x="128" y="84" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  <rect x="184" y="84" width="48" height="60" fill="#2d6fa8" stroke="#0078d4" stroke-width="1"/>
+  
+  <!-- Row 3 -->
+  <rect x="16" y="152" width="48" height="60" fill="#2d6fa8" stroke="#0078d4" stroke-width="1"/>
+  <rect x="72" y="152" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  <rect x="128" y="152" width="48" height="60" fill="#2a5f8f" stroke="#0078d4" stroke-width="1"/>
+  <rect x="184" y="152" width="48" height="60" fill="#1f4a6e" stroke="#0078d4" stroke-width="1"/>
+  
+  <!-- Steam logo style text -->
+  <circle cx="128" cy="128" r="90" fill="none" stroke="#0078d4" stroke-width="2" opacity="0.3"/>
+</svg>
